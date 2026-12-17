@@ -34,7 +34,11 @@ ROIS_dir="./ROIs"
 singularity exec -e docker://brainlife/dipy:1.4.1 \
   bash ./unpack_parc.sh ${parc} ${ROIS_dir}
 
-outputdir=./tcks
+# The output ID is "tcks"; neuro/tcks keeps the bundles in its own tcks/ folder inside it.
+outputdir=./tcks/tcks
 
 singularity exec -e docker://brainlife/mrtrix3:3.0.3 \
   bash ./select_streamlines.sh ${tractogram} ${ROIS_dir} ${ends_only} ${outputdir} ${max_jobs}
+
+# tcks/tcks.json: name, file name and streamline count of each bundle; fails if no bundle was written
+singularity exec -e docker://brainlife/dipy:1.4.1 python3 ./make_tcks_json.py tcks
