@@ -66,7 +66,8 @@ bash ./main sub-01_dwi_tracts.tck sub-01_parc.nii.gz true ./tracts_by_region
 
 Outputs  
 - `ROIs/` — Unpacked binary masks from the segmentation  
-- `tracts_by_region/` — Streamlines intersecting each parcel (`track_<label>.tck`)
+- `tcks/tcks/` — Streamlines intersecting each parcel (`track_<label>.tck`)
+- `tcks/tcks.json` — Name, file name and streamline count of each bundle (`neuro/tcks`)
 
 ## Citation  
 If you use this repository, please cite the relevant tools and frameworks:
